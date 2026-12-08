@@ -1,0 +1,8 @@
+minuman:
+  name: Minuman
+
+makanan:
+  name: Makanan
+
+kosong:
+  name: Kategori Kosong

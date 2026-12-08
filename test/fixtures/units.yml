@@ -1,0 +1,11 @@
+pcs:
+  name: Pieces
+  symbol: pcs
+
+kg:
+  name: Kilogram
+  symbol: kg
+
+liter:
+  name: Liter
+  symbol: l

@@ -1,0 +1,477 @@
+openapi: 3.0.3
+info:
+  title: ERP Core API
+  version: 1.0.0
+  description: API master data ERP (kategori, satuan, produk).
+servers:
+  - url: /api/v1
+tags:
+  - name: Categories
+  - name: Units
+  - name: Products
+
+paths:
+  /categories:
+    get:
+      tags: [Categories]
+      summary: Daftar kategori
+      parameters:
+        - $ref: "#/components/parameters/Search"
+        - $ref: "#/components/parameters/Page"
+        - $ref: "#/components/parameters/PerPage"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: "#/components/schemas/Category" }
+                  meta: { $ref: "#/components/schemas/Meta" }
+    post:
+      tags: [Categories]
+      summary: Tambah kategori
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/CategoryRequest" }
+      responses:
+        "201":
+          $ref: "#/components/responses/CategoryResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "422":
+          $ref: "#/components/responses/ValidationFailed"
+
+  /categories/{id}:
+    parameters:
+      - $ref: "#/components/parameters/Id"
+    get:
+      tags: [Categories]
+      summary: Detail kategori
+      responses:
+        "200":
+          $ref: "#/components/responses/CategoryResponse"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    patch:
+      tags: [Categories]
+      summary: Ubah kategori
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/CategoryRequest" }
+      responses:
+        "200":
+          $ref: "#/components/responses/CategoryResponse"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          $ref: "#/components/responses/ValidationFailed"
+    put:
+      tags: [Categories]
+      summary: Ubah kategori
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/CategoryRequest" }
+      responses:
+        "200":
+          $ref: "#/components/responses/CategoryResponse"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          $ref: "#/components/responses/ValidationFailed"
+    delete:
+      tags: [Categories]
+      summary: Hapus kategori
+      description: Ditolak (422) jika kategori masih dipakai produk.
+      responses:
+        "204":
+          description: Terhapus
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          $ref: "#/components/responses/ValidationFailed"
+
+  /units:
+    get:
+      tags: [Units]
+      summary: Daftar satuan
+      parameters:
+        - $ref: "#/components/parameters/Search"
+        - $ref: "#/components/parameters/Page"
+        - $ref: "#/components/parameters/PerPage"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: "#/components/schemas/Unit" }
+                  meta: { $ref: "#/components/schemas/Meta" }
+    post:
+      tags: [Units]
+      summary: Tambah satuan
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/UnitRequest" }
+      responses:
+        "201":
+          $ref: "#/components/responses/UnitResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "422":
+          $ref: "#/components/responses/ValidationFailed"
+
+  /units/{id}:
+    parameters:
+      - $ref: "#/components/parameters/Id"
+    get:
+      tags: [Units]
+      summary: Detail satuan
+      responses:
+        "200":
+          $ref: "#/components/responses/UnitResponse"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    patch:
+      tags: [Units]
+      summary: Ubah satuan
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/UnitRequest" }
+      responses:
+        "200":
+          $ref: "#/components/responses/UnitResponse"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          $ref: "#/components/responses/ValidationFailed"
+    put:
+      tags: [Units]
+      summary: Ubah satuan
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/UnitRequest" }
+      responses:
+        "200":
+          $ref: "#/components/responses/UnitResponse"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          $ref: "#/components/responses/ValidationFailed"
+    delete:
+      tags: [Units]
+      summary: Hapus satuan
+      description: Ditolak (422) jika satuan masih dipakai produk.
+      responses:
+        "204":
+          description: Terhapus
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          $ref: "#/components/responses/ValidationFailed"
+
+  /products:
+    get:
+      tags: [Products]
+      summary: Daftar produk
+      parameters:
+        - name: q
+          in: query
+          description: Cari berdasarkan nama, SKU, atau barcode
+          schema: { type: string }
+        - name: category_id
+          in: query
+          schema: { type: integer }
+        - name: unit_id
+          in: query
+          schema: { type: integer }
+        - name: active
+          in: query
+          schema: { type: boolean }
+        - $ref: "#/components/parameters/Page"
+        - $ref: "#/components/parameters/PerPage"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: "#/components/schemas/Product" }
+                  meta: { $ref: "#/components/schemas/Meta" }
+    post:
+      tags: [Products]
+      summary: Tambah produk
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ProductCreateRequest" }
+      responses:
+        "201":
+          $ref: "#/components/responses/ProductResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "422":
+          $ref: "#/components/responses/ValidationFailed"
+
+  /products/{id}:
+    parameters:
+      - $ref: "#/components/parameters/Id"
+    get:
+      tags: [Products]
+      summary: Detail produk
+      responses:
+        "200":
+          $ref: "#/components/responses/ProductResponse"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    patch:
+      tags: [Products]
+      summary: Ubah produk
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ProductUpdateRequest" }
+      responses:
+        "200":
+          $ref: "#/components/responses/ProductResponse"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          $ref: "#/components/responses/ValidationFailed"
+    put:
+      tags: [Products]
+      summary: Ubah produk
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ProductUpdateRequest" }
+      responses:
+        "200":
+          $ref: "#/components/responses/ProductResponse"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          $ref: "#/components/responses/ValidationFailed"
+    delete:
+      tags: [Products]
+      summary: Hapus produk
+      responses:
+        "204":
+          description: Terhapus
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+components:
+  parameters:
+    Id:
+      name: id
+      in: path
+      required: true
+      schema: { type: integer }
+    Search:
+      name: q
+      in: query
+      description: Kata kunci pencarian
+      schema: { type: string }
+    Page:
+      name: page
+      in: query
+      schema: { type: integer, minimum: 1, default: 1 }
+    PerPage:
+      name: per_page
+      in: query
+      schema: { type: integer, minimum: 1, maximum: 100, default: 25 }
+
+  schemas:
+    Meta:
+      type: object
+      properties:
+        page: { type: integer, example: 1 }
+        per_page: { type: integer, example: 25 }
+        total: { type: integer, example: 3 }
+
+    Timestamps:
+      type: object
+      properties:
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+
+    Category:
+      allOf:
+        - type: object
+          properties:
+            id: { type: integer, example: 1 }
+            name: { type: string, example: Minuman }
+        - $ref: "#/components/schemas/Timestamps"
+
+    CategoryRequest:
+      type: object
+      required: [category]
+      properties:
+        category:
+          type: object
+          required: [name]
+          properties:
+            name: { type: string, example: Elektronik }
+
+    Unit:
+      allOf:
+        - type: object
+          properties:
+            id: { type: integer, example: 1 }
+            name: { type: string, example: Pieces }
+            symbol: { type: string, example: pcs }
+        - $ref: "#/components/schemas/Timestamps"
+
+    UnitRequest:
+      type: object
+      required: [unit]
+      properties:
+        unit:
+          type: object
+          required: [name, symbol]
+          properties:
+            name: { type: string, example: Box }
+            symbol: { type: string, example: box }
+
+    Product:
+      allOf:
+        - type: object
+          properties:
+            id: { type: integer, example: 1 }
+            sku: { type: string, example: MNM-001 }
+            name: { type: string, example: Air Mineral 600ml }
+            barcode: { type: string, nullable: true, example: "8991001000011" }
+            description: { type: string, nullable: true }
+            category_id: { type: integer, example: 1 }
+            unit_id: { type: integer, example: 1 }
+            selling_price: { type: string, description: Angka desimal dalam bentuk string, example: "4000.0" }
+            tax_rate: { type: string, description: Persen, angka desimal dalam bentuk string, example: "11.0" }
+            active: { type: boolean, example: true }
+            track_inventory: { type: boolean, example: true }
+            category:
+              type: object
+              properties:
+                id: { type: integer, example: 1 }
+                name: { type: string, example: Minuman }
+            unit:
+              type: object
+              properties:
+                id: { type: integer, example: 1 }
+                name: { type: string, example: Pieces }
+                symbol: { type: string, example: pcs }
+        - $ref: "#/components/schemas/Timestamps"
+
+    ProductFields:
+      type: object
+      properties:
+        sku: { type: string, description: Disimpan dalam huruf besar, example: atk-001 }
+        name: { type: string, example: Pulpen Hitam }
+        barcode: { type: string, nullable: true, description: Kosong disimpan sebagai null }
+        description: { type: string, nullable: true }
+        category_id: { type: integer, example: 1 }
+        unit_id: { type: integer, example: 1 }
+        selling_price: { type: number, minimum: 0, example: 2500 }
+        tax_rate: { type: number, minimum: 0, maximum: 100, example: 11 }
+        active: { type: boolean, default: true }
+        track_inventory: { type: boolean, default: true }
+
+    ProductCreateRequest:
+      type: object
+      required: [product]
+      properties:
+        product:
+          allOf:
+            - $ref: "#/components/schemas/ProductFields"
+            - required: [sku, name, category_id, unit_id]
+
+    ProductUpdateRequest:
+      type: object
+      required: [product]
+      properties:
+        product: { $ref: "#/components/schemas/ProductFields" }
+
+    Error:
+      type: object
+      properties:
+        error: { type: string, example: Data tidak ditemukan }
+        detail: { type: string }
+
+    ValidationErrors:
+      type: object
+      properties:
+        errors:
+          type: object
+          additionalProperties:
+            type: array
+            items: { type: string }
+          example:
+            sku: ["Sku can't be blank"]
+            selling_price: ["Selling price must be greater than or equal to 0"]
+
+  responses:
+    CategoryResponse:
+      description: OK
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              data: { $ref: "#/components/schemas/Category" }
+    UnitResponse:
+      description: OK
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              data: { $ref: "#/components/schemas/Unit" }
+    ProductResponse:
+      description: OK
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              data: { $ref: "#/components/schemas/Product" }
+    NotFound:
+      description: Data tidak ditemukan
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    BadRequest:
+      description: Parameter tidak lengkap
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    ValidationFailed:
+      description: Validasi gagal
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ValidationErrors" }

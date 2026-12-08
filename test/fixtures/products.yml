@@ -1,0 +1,27 @@
+air_mineral:
+  sku: MNM-001
+  name: Air Mineral 600ml
+  barcode: "8991001000011"
+  category: minuman
+  unit: pcs
+  selling_price: 4000
+  tax_rate: 11
+  active: true
+
+teh_botol:
+  sku: MNM-002
+  name: Teh Botol 350ml
+  category: minuman
+  unit: pcs
+  selling_price: 6500
+  tax_rate: 11
+  active: false
+
+beras:
+  sku: MKN-001
+  name: Beras Premium
+  category: makanan
+  unit: kg
+  selling_price: 15000
+  tax_rate: 0
+  active: true
